@@ -97,12 +97,8 @@ params:
   #   Text: "Suggest Changes" # edit text
   #   appendFilePath: true # to append file path to Edit link
 
-  # 左上角标题旁的小图标：月亮和星星，颜色跟着白天/夜间模式自动变
-  label:
-    iconSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="6 6 52 52" fill="currentColor" style="margin-right:6px"><path d="M25.69 15.28A20 20 0 1 0 48.2 40.6A17 17 0 0 1 25.69 15.28Z"/><path d="M46 9Q47.6 17.4 56 19Q47.6 20.6 46 29Q44.4 20.6 36 19Q44.4 17.4 46 9Z"/><path d="M52 45.5Q52.8 49.2 56.5 50Q52.8 50.8 52 54.5Q51.2 50.8 47.5 50Q51.2 49.2 52 45.5Z"/></svg>'
-
-  # 旧的示例，留着备查：
-  # iconSVG:'<svg xmlns="http://www.w3.org/2000/svg" height="25" viewBox="0 -960 960 960" fill="currentColor"><path d="M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"/></svg>'
+  # label:
+  # iconSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="25" viewBox="0 -960 960 960" fill="currentColor"><path d="M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"/></svg>'
   # text: "Home"
   # icon: icon.png
   # iconHeight: 35
