@@ -271,13 +271,13 @@ window.__RAIN_POOL__ = {{ $pool | jsonify | safeJS }};
     cols = [];
     measureBox();
     if(!box) return;
-    /* 雨只在搜索框正下方落：列排在搜索框左右边之间 */
-    var x = box.l, prevHalf = 0;
+    /* 雨铺满整页宽度，只从搜索框下沿以下落 */
+    var x = 0, prevHalf = 0;
     while(true){
       var size = pickFrom(SIZES).v, half = size / 2;
       /* 相邻两列多半隔 6–12px，约五分之一轻轻叠上一点 */
       x += prevHalf + half + (Math.random() < 0.2 ? -size * 0.1 : rand(6, 12));
-      if(x + half > box.r) break;
+      if(x + half > W) break;
       prevHalf = half;
       /* 每列一个速度：同一列里的字一起落，上下不会撞上 */
       var c = { x: x, size: size, speed: rand(40, 110), glyphs: [], top: H + rand(0, 160) };
