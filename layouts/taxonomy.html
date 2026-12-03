@@ -425,6 +425,17 @@ body.cz-page .top-link{ display:none !important; }
     c.x = Math.cos(th) * rr * 0.74;
     c.y = yy * 0.74 * 0.78;
     c.z = Math.sin(th) * rr * 0.74;
+    if(n >= 2 && n <= 6){
+      /* 标签不多时，按打开时的视角把团心摆成一圈，屏幕上各占一角、互不遮挡；
+         前后错开一点深度，转起来仍有立体感 */
+      var A = -Math.PI / 2 + ci * 2 * Math.PI / n;
+      var X = Math.cos(A) * 0.95, Y = Math.sin(A) * 0.58, Z = (ci % 2 ? 0.16 : -0.16);
+      var cy0 = Math.cos(0.4), sy0 = Math.sin(0.4), cp0 = Math.cos(-0.22), sp0 = Math.sin(-0.22);
+      var z1 = -Y * sp0 + Z * cp0;
+      c.y = Y * cp0 + Z * sp0;
+      c.x = X * cy0 + z1 * sy0;
+      c.z = -X * sy0 + z1 * cy0;
+    }
     c.sigma = 0.14 + 0.03 * Math.sqrt(c.count);
     /* 小标签在团里各占一小簇，簇心离团心一个 sigma 左右 */
     c.subs.forEach(function(u){
