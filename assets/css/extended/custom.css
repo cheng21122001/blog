@@ -900,3 +900,91 @@ details.toc .inner {
         --plate-max-h: 78vh;
     }
 }
+
+/* ===================================================
+   订阅页 /subscribe/：左边几句话，右边一张纸
+   =================================================== */
+
+.subscribe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2.4rem;
+}
+
+.subscribe-note p {
+    font-family: var(--font-serif);
+    color: var(--content);
+    font-size: 1.02rem;
+    line-height: 2.2;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+.subscribe-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.6rem 1.6rem;
+    box-shadow: 0 1px 0 var(--border), 0 12px 32px -24px rgba(0, 0, 0, 0.25);
+}
+
+.subscribe-card label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    color: var(--secondary);
+}
+
+.subscribe-card input {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--primary);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--primary);
+    border-radius: 0;
+    padding: 0.6rem 0 0.5rem;
+    margin: 0.4rem 0 1.8rem;
+    outline: none;
+}
+
+.subscribe-card input:focus {
+    border-bottom-width: 2px;
+    padding-bottom: calc(0.5rem - 1px);
+}
+
+.subscribe-card input::placeholder {
+    color: var(--secondary);
+    opacity: 0.6;
+}
+
+.subscribe-card button {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 0.55rem 1.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.subscribe-card button:hover {
+    background: var(--primary);
+    color: var(--theme);
+}
+
+@media (max-width: 640px) {
+    .subscribe {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
