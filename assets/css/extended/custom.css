@@ -988,3 +988,14 @@ details.toc .inner {
         gap: 2rem;
     }
 }
+
+/* 首页：订阅表单接在副标题下面，代替原来的按钮 */
+.profile-subscribe {
+    width: 100%;
+    max-width: 22rem;
+    text-align: left;
+}
+
+.profile-subscribe .subscribe-card {
+    background: rgba(var(--paper-rgb), 0.92);
+}

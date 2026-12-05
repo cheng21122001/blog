@@ -1,0 +1,24 @@
+{{- /* 订阅表单：首页和 /subscribe/ 共用。邮件由 follow.it 代发。
+       params.followit.form 是 follow.it 后台 Subscription form 里 action 的地址；
+       没填时，提交改为跳到 follow.it 的订阅页 */ -}}
+{{- $fi := site.Params.followit }}
+{{- $id := .id | default "subscribeForm" }}
+<form class="subscribe-card" id="{{ $id }}" method="post" target="_blank"
+      {{- with $fi.form }} action="{{ . }}"{{ end }}
+      data-fallback="{{ $fi.page }}">
+  <label for="{{ $id }}Email">邮箱</label>
+  <input id="{{ $id }}Email" type="email" name="email" required
+         autocomplete="email" spellcheck="false" placeholder="name@example.com">
+  <button type="submit">订阅</button>
+</form>
+{{- if not $fi.form }}
+<script>
+(function () {
+  var f = document.getElementById('{{ $id }}');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.open(f.dataset.fallback, '_blank', 'noopener');
+  });
+})();
+</script>
+{{- end }}

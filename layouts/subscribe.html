@@ -1,8 +1,5 @@
 {{- define "main" }}
-{{- /* 订阅页：左边几句话，右边一张纸做表单。邮件由 follow.it 代发。
-       params.followit.form 填后台「Subscription form」里 action 的地址后，表单直接在站内提交；
-       没填时，提交改为带着邮箱跳到 follow.it 的订阅页 */ -}}
-{{- $fi := site.Params.followit }}
+{{- /* 订阅页：左边几句话，右边一张纸做表单（表单在 partials/subscribe_form.html） */ -}}
 <header class="page-header">
   <h1>{{ .Title }}</h1>
 </header>
@@ -13,24 +10,7 @@
     <p>不想再收，信的末尾随时可以退订。</p>
   </div>
 
-  <form class="subscribe-card" id="subscribeForm" method="post" target="_blank"
-        {{- with $fi.form }} action="{{ . }}"{{ end }}
-        data-fallback="{{ $fi.page }}">
-    <label for="subscribeEmail">邮箱</label>
-    <input id="subscribeEmail" type="email" name="email" required
-           autocomplete="email" spellcheck="false" placeholder="name@example.com">
-    <button type="submit">订阅</button>
-  </form>
+  {{ partial "subscribe_form.html" (dict "id" "subscribeForm") }}
 </div>
 
-<script>
-(function () {
-  var f = document.getElementById('subscribeForm');
-  if (!f || f.getAttribute('action')) return;
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    window.open(f.dataset.fallback, '_blank', 'noopener');
-  });
-})();
-</script>
 {{- end }}
