@@ -83,7 +83,6 @@ params:
 
   profileMode:
     enabled: true
-    subtitle: "在我说出一切、一切前，你不该懂得我。"
 
   # 订阅页 /subscribe/ 用：form 填 follow.it 后台 Subscription form 里 <form action="..."> 的地址
   followit:

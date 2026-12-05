@@ -41,7 +41,9 @@
         {{- with .title }}
         <h1>{{ . | markdownify }}</h1>
         {{- end }}
-        <span>{{ .subtitle | markdownify }}</span>
+        {{- with .subtitle }}
+        <span>{{ . | markdownify }}</span>
+        {{- end }}
         {{- partial "social_icons.html" -}}
 
         {{- /* 原来的「订阅」按钮换成订阅表单本身 */ -}}
