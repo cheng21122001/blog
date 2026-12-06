@@ -996,6 +996,9 @@ details.toc .inner {
     text-align: left;
 }
 
+/* 首页上做成透明：不要底色、边框和阴影，直接压在小青蛙上 */
 .profile-subscribe .subscribe-card {
-    background: rgba(var(--paper-rgb), 0.92);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
