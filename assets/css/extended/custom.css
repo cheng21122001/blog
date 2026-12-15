@@ -34,28 +34,30 @@
     --radius: 2px;
 
     /* 纸张：不用纯白纯黑，留一点点暖，但不进米色 */
-    --theme: #fcfcfa;
-    --entry: #fcfcfa;
-    --primary: #17171a;
-    --secondary: #706d67;
-    --tertiary: #e6e3dc;
-    --content: #26252a;
-    --code-bg: #f2f0ea;
-    --border: #e3e0d8;
-    --paper-rgb: 252, 252, 250;
+    /* 白纸蓝黑墨水：像钢笔写的档案卡 */
+    --theme: #f9fafb;
+    --entry: #f9fafb;
+    --primary: #1b2440;
+    --secondary: #66708a;
+    --tertiary: #dfe3ec;
+    --content: #222a3d;
+    --code-bg: #eef1f6;
+    --border: #dce1ea;
+    --paper-rgb: 249, 250, 251;
 }
 
 :root[data-theme="dark"] {
-    --theme: #111113;
-    --entry: #16161a;
-    --primary: #ececea;
-    --secondary: #97948e;
-    --tertiary: #2c2c30;
-    --content: #d4d2cd;
-    --code-block-bg: #17171a;
-    --code-bg: #1c1c20;
-    --border: #2a2a2d;
-    --paper-rgb: 17, 17, 19;
+    /* 深色跟标签星云同一种蓝黑底 */
+    --theme: #0b0d16;
+    --entry: #10131e;
+    --primary: #e6e9f2;
+    --secondary: #8d94aa;
+    --tertiary: #222738;
+    --content: #cdd2de;
+    --code-block-bg: #10131e;
+    --code-bg: #161a28;
+    --border: #20263a;
+    --paper-rgb: 11, 13, 22;
 }
 
 /* 表单控件默认不继承 body 字体，显式指定一次 */
