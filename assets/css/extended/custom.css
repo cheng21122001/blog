@@ -13,50 +13,49 @@
    =================================================== */
 
 :root {
-    /* 字体：全站宋体（2026-12 改成犬舍同款比亚兹莱黑白） */
-    --font-sans: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC",
-        "Source Han Serif SC", SimSun, serif;
-    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC",
-        "Source Han Serif SC", SimSun, serif;
+    /* 外壳字体：界面、元信息 */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+        sans-serif;
 
-    /* 旧规则仍在引用，保留为别名 */
+    /* 正文字体：拉丁走 Georgia，中文落到系统宋体 */
+    --font-serif: Georgia, "Songti SC", "Source Han Serif SC", "Noto Serif SC",
+        "Noto Serif CJK SC", "Source Han Serif CN", STSong, "Times New Roman",
+        SimSun, serif;
+
+    /* 旧规则仍在引用，保留为无衬线别名 */
     --font-main: var(--font-sans);
 
     --main-width: 700px;
     /* 导航与正文同宽：站名和文章标题落在同一条左边线上 */
     --nav-width: 700px;
 
-    /* 形状：直角 */
-    --radius: 0;
+    /* 形状：内容块近乎直角，交互件走胶囊（.button / .post-tags a / .pagination a） */
+    --radius: 2px;
 
-    /* 象牙纸 + 墨：只有黑、白、灰 */
-    --theme: #f2eee4;
-    --entry: #f2eee4;
-    --primary: #111111;
-    --secondary: #555555;
-    --tertiary: #c9c4b8;
-    --content: #111111;
-    --code-bg: #e4dfd3;
-    --border: #111111;
-    --paper-rgb: 242, 238, 228;
-
-    /* 页面最外层：纯黑底 + 很淡的孔雀翎线描 */
-    --page-bg: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='60'%3E%3Cg fill='none' stroke='%23f2eee4' stroke-width='.7' opacity='.08'%3E%3Cpath d='M20 0V60'/%3E%3Cellipse cx='20' cy='30' rx='8' ry='12'/%3E%3Cellipse cx='20' cy='32' rx='3.5' ry='5.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 60px;
-    --ivory: #f2eee4;
-    --ink: #111111;
+    /* 纸张：不用纯白纯黑，留一点点暖，但不进米色 */
+    --theme: #fcfcfa;
+    --entry: #fcfcfa;
+    --primary: #17171a;
+    --secondary: #706d67;
+    --tertiary: #e6e3dc;
+    --content: #26252a;
+    --code-bg: #f2f0ea;
+    --border: #e3e0d8;
+    --paper-rgb: 252, 252, 250;
 }
 
 :root[data-theme="dark"] {
-    --theme: #0c0c0c;
-    --entry: #0c0c0c;
-    --primary: #f2eee4;
-    --secondary: #a29d93;
-    --tertiary: #3c3b38;
-    --content: #e6e2d8;
-    --code-block-bg: #161616;
-    --code-bg: #1c1c1c;
-    --border: #f2eee4;
-    --paper-rgb: 12, 12, 12;
+    --theme: #111113;
+    --entry: #16161a;
+    --primary: #ececea;
+    --secondary: #97948e;
+    --tertiary: #2c2c30;
+    --content: #d4d2cd;
+    --code-block-bg: #17171a;
+    --code-bg: #1c1c20;
+    --border: #2a2a2d;
+    --paper-rgb: 17, 17, 19;
 }
 
 /* 表单控件默认不继承 body 字体，显式指定一次 */
@@ -811,7 +810,7 @@ details.toc .inner {
 
 /* 深色下不动图，只把纸边提亮：白底作品看起来像贴在暗桌上的一张纸 */
 :root[data-theme="dark"] .collage-open img {
-    border-color: var(--border);
+    border-color: #3a3a3f;
 }
 
 /* display:flex 会盖掉 hidden 自带的 display:none，必须显式收回来，
@@ -1002,211 +1001,4 @@ details.toc .inner {
     background: transparent;
     border: 0;
     box-shadow: none;
-}
-
-/* ===================================================
-   11. 比亚兹莱黑白（2026-12，和犬舍同一套）
-   ---------------------------------------------------
-   普通页面：纯黑孔雀翎底，内容放在一张象牙纸框里（双线 + 外圈细线）。
-   时间 / 标签 / 搜索三张整屏签名页不套纸框，底色仍取 var(--theme)，
-   几何与脚本不动，只吃上面的颜色和字体令牌。
-   =================================================== */
-
-body,
-body.list {
-    background: var(--page-bg);
-    /* 导航栏在黑底上：象牙字 */
-    --hdr-fg: var(--ivory);
-    --hdr-bg: #000;
-}
-
-/* 三张签名页：整屏纸色（或深色）底，导航栏跟着纸走 */
-body:has(.tr-root, .cz-root, #wordRain),
-body.list:has(.tr-root, .cz-root, #wordRain) {
-    background: var(--theme);
-    --hdr-fg: var(--primary);
-    --hdr-bg: var(--theme);
-}
-
-::selection {
-    background: var(--primary);
-    color: var(--theme);
-}
-
-/* —— 导航栏 —— */
-.header {
-    border-bottom: 1px solid color-mix(in srgb, var(--hdr-fg) 35%, transparent);
-}
-
-.logo a {
-    color: var(--hdr-fg);
-    font-size: 1.2rem;
-    font-weight: 400;
-    letter-spacing: 0.4em;
-}
-
-#menu {
-    align-items: center;
-}
-
-#menu a {
-    color: var(--hdr-fg);
-    line-height: 1.9;
-    padding: 0 10px;
-    border: 1px solid transparent;
-    text-decoration: none;
-    transition: none;
-}
-
-#menu a:hover,
-#menu .active {
-    color: var(--hdr-bg);
-    background: var(--hdr-fg);
-    border-color: var(--hdr-fg);
-    text-decoration: none;
-}
-
-#theme-toggle,
-.logo-switches button {
-    color: var(--hdr-fg);
-}
-
-/* —— 普通页面的象牙纸框 —— */
-body:not(:has(.tr-root, .cz-root, #wordRain)) .main {
-    background: var(--theme);
-    border: 5px double var(--primary);
-    box-shadow: 0 0 0 5px var(--theme), 0 0 0 6px #000, 0 0 0 7px var(--theme);
-    max-width: calc(var(--main-width) + 2.6rem * 2 + 10px);
-    margin: 34px auto 56px;
-    padding: 1.6rem 2.6rem 2.6rem;
-    min-height: auto;
-}
-
-:root[data-theme="dark"] body:not(:has(.tr-root, .cz-root, #wordRain)) .main {
-    box-shadow: 0 0 0 5px #000, 0 0 0 6px var(--primary);
-}
-
-@media screen and (max-width: 768px) {
-    body:not(:has(.tr-root, .cz-root, #wordRain)) .main {
-        width: calc(100% - 28px);
-        margin: 22px auto 40px;
-        padding: 1.2rem 1.1rem 2rem;
-    }
-}
-
-/* —— 标题：不加粗，拉开字距 —— */
-.post-single .post-title,
-.entry-header h2,
-.page-header h1,
-.profile .profile_inner h1,
-.post-content h1,
-.post-content h2,
-.post-content h3,
-.post-content h4,
-.post-content h5,
-.post-content h6,
-.paginav span:not(.title) {
-    font-weight: 400;
-}
-
-.post-single .post-title {
-    letter-spacing: 0.12em;
-}
-
-.entry-header h2 {
-    letter-spacing: 0.1em;
-}
-
-.md-content h2 {
-    border-bottom: 1px solid var(--primary);
-    padding-bottom: 0.3rem;
-}
-
-/* —— 链接：下划线，悬停反色 —— */
-.post-content a:not(.anchor),
-.profile .profile_inner p a {
-    color: var(--primary);
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: none;
-}
-
-.post-content a:not(.anchor):hover,
-.profile .profile_inner p a:hover {
-    background: var(--primary);
-    color: var(--theme);
-    text-decoration: none;
-}
-
-.post-entry:hover .entry-header h2,
-.post-entry:focus-within .entry-header h2 {
-    text-decoration-color: var(--primary);
-}
-
-.post-content blockquote {
-    border-inline-start: 3px double var(--primary);
-}
-
-.post-content hr {
-    background: var(--primary);
-}
-
-/* —— 标签、分页、按钮：黑底象牙字，悬停反色 —— */
-.post-tags a,
-.terms-tags a,
-.pagination a,
-.profile .button,
-.subscribe-card button {
-    background: var(--primary);
-    color: var(--theme);
-    border: 1px solid var(--primary);
-    border-radius: 0;
-    transition: none;
-}
-
-.post-tags a:hover,
-.terms-tags a:hover,
-.pagination a:hover,
-.profile .button:hover,
-.subscribe-card button:hover {
-    background: var(--theme);
-    color: var(--primary);
-    border-color: var(--primary);
-}
-
-.top-link {
-    background: var(--ink);
-    color: var(--ivory);
-    border: 1px solid var(--ivory);
-    border-radius: 0;
-}
-
-.top-link svg {
-    fill: currentColor;
-}
-
-/* —— 订阅框：一圈墨线，不要阴影 —— */
-.subscribe-card {
-    border: 1px solid var(--primary);
-    box-shadow: 0 0 0 3px var(--theme), 0 0 0 4px var(--primary);
-}
-
-.profile-subscribe .subscribe-card {
-    box-shadow: none;
-}
-
-.subscribe-card label {
-    color: var(--primary);
-}
-
-/* —— 目录、代码 —— */
-details.toc {
-    border-top-color: var(--primary);
-    border-bottom-color: var(--primary);
-}
-
-.post-content code {
-    border-radius: 0;
 }
