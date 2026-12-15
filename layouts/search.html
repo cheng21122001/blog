@@ -197,7 +197,7 @@ window.__RAIN_POOL__ = {{ $pool | jsonify | safeJS }};
   function readTheme(){
     var t = document.documentElement.getAttribute('data-theme');
     dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    ink = dark ? '#ececea' : '#17171a';
+    ink = dark ? '#f2eee4' : '#111111';
     sprites = {}; spriteCount = 0;
   }
 

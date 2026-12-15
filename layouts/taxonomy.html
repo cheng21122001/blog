@@ -85,12 +85,12 @@
   --cz-glass:rgba(var(--paper-rgb),.86);
 }
 :root[data-theme="dark"]{
-  --cz-bg:#0b0d16;
-  --cz-sky:#0b0d16;
-  --cz-ink:#ecebe6;
-  --cz-mute:#8f93a3;
-  --cz-line:rgba(170,180,215,.18);
-  --cz-glass:rgba(11,13,22,.9);
+  --cz-bg:#000;
+  --cz-sky:#000;
+  --cz-ink:#f2eee4;
+  --cz-mute:#9a958b;
+  --cz-line:rgba(242,238,228,.22);
+  --cz-glass:rgba(0,0,0,.9);
 }
 
 /* 站点导航栏在这一页钉住不动 */
@@ -498,8 +498,8 @@ body.cz-page .top-link{ display:none !important; }
   dust.sort(function(a,b){ return a[5] - b[5]; });
 
   /* ── 配色：深色夜空 / 浅色墨点 ── */
-  var DARK_TINTS  = [[232,190,104],[108,150,218],[158,138,226],[222,134,160],[104,192,180],[190,190,205]];
-  var LIGHT_TINTS = [[92,74,44],[44,62,90],[70,58,100],[98,56,70],[42,82,80],[60,60,64]];
+  var DARK_TINTS  = [[242,238,228],[200,196,188],[168,164,156],[222,218,208],[184,180,172],[150,146,138]];
+  var LIGHT_TINTS = [[17,17,17],[60,60,60],[90,90,90],[40,40,40],[75,75,75],[105,105,105]];
   var pal = null;
   function isDark(){
     var t = document.documentElement.getAttribute('data-theme');
@@ -514,13 +514,13 @@ body.cz-page .top-link{ display:none !important; }
     pal = {
       dark: dark,
       tint: clusters.map(function(c){ return tints[c.ci % tints.length]; }),
-      bg:   dark ? [150,160,195] : [23,23,26],
+      bg:   dark ? [160,156,148] : [17,17,17],
       dustAlpha: dark ? 0.6 : 0.34,
       bgAlpha:   dark ? 0.55 : 0.22,
-      ink:  dark ? [255,246,232] : [23,23,26]
+      ink:  dark ? [242,238,228] : [17,17,17]
     };
     pal.star = clusters.map(function(c, i){
-      return dark ? mix(pal.tint[i], [255,250,240], 0.3) : pal.ink;
+      return dark ? mix(pal.tint[i], [242,238,228], 0.3) : pal.ink;
     });
     buildChips();
     if(current !== -1) fillPanel(stars[current]);
