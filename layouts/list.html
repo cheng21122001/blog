@@ -1,0 +1,53 @@
+{{- define "main" }}
+{{- /* 首页走 index_profile；/posts/ 和各标签页是一张总目录：
+       全部文章按年份排在同一页上，不分页。旧的 page/2 等地址不再生成 */ -}}
+{{- if .IsHome }}
+{{- partial "index_profile.html" . }}
+{{- else }}
+{{- $pages := .RegularPages.ByDate.Reverse }}
+<header class="page-header">
+  <h1>
+    {{ .Title }}
+    {{- if .Param "ShowRssButtonInSectionTermList" }}
+    {{- with .OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="16" aria-hidden="true">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+    {{- end }}
+    {{- end }}
+  </h1>
+  <p class="index-count">{{ len $pages }} 篇</p>
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content">{{ . }}</div>
+{{- end }}
+
+{{- range $pages.GroupByDate "2006" }}
+<section class="index-year" aria-labelledby="y{{ .Key }}">
+  <h2 id="y{{ .Key }}">{{ .Key }}</h2>
+  <ol class="index-list">
+    {{- range .Pages }}
+    <li>
+      <a class="index-row" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+        <span class="index-title">{{ .Title }}</span>
+        {{- if .Param "ShowWordCount" }}
+        <span class="index-words">{{ .WordCount }} 字</span>
+        {{- end }}
+        {{- with .Params.summary }}
+        <span class="index-summary">{{ . | plainify | htmlUnescape }}</span>
+        {{- end }}
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+{{- end }}
+{{- end }}

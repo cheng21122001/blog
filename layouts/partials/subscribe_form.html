@@ -7,9 +7,11 @@
       {{- with $fi.form }} action="{{ . }}"{{ end }}
       data-fallback="{{ $fi.page }}">
   <label for="{{ $id }}Email">邮箱</label>
-  <input id="{{ $id }}Email" type="email" name="email" required
-         autocomplete="email" spellcheck="false" placeholder="name@example.com">
-  <button type="submit">订阅</button>
+  <div class="subscribe-line">
+    <input id="{{ $id }}Email" type="email" name="email" required
+           autocomplete="email" spellcheck="false" placeholder="name@example.com">
+    <button type="submit">订阅</button>
+  </div>
 </form>
 {{- if not $fi.form }}
 <script>

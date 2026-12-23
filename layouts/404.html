@@ -1,0 +1,10 @@
+{{- define "main" }}
+<div class="lost">
+  <h1>没有找到这一页</h1>
+  <p>地址可能写错了，或者文章已经改名。</p>
+  <p class="lost-links">
+    <a href="{{ "posts/" | absURL }}">全部文章</a>
+    <a href="{{ "search/" | absURL }}">搜索</a>
+  </p>
+</div>
+{{- end }}

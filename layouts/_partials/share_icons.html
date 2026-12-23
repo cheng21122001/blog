@@ -1,0 +1,25 @@
+{{- /* 覆盖主题的七个社交图标：只留一个「复制链接」。
+       剪贴板被浏览器拒绝时，把地址选中让人自己复制 */ -}}
+<div class="copy-link">
+  <button type="button" data-url="{{ .Permalink }}">复制链接</button>
+  <span role="status" aria-live="polite"></span>
+</div>
+<script>
+(function () {
+  var b = document.querySelector('.copy-link button');
+  var s = document.querySelector('.copy-link span');
+  var timer;
+  b.addEventListener('click', function () {
+    var p = navigator.clipboard ? navigator.clipboard.writeText(b.dataset.url) : Promise.reject();
+    p.then(function () {
+      s.textContent = '已复制';
+      clearTimeout(timer);
+      timer = setTimeout(function () { s.textContent = ''; }, 2000);
+    }).catch(function () {
+      clearTimeout(timer);
+      s.textContent = b.dataset.url;
+      getSelection().selectAllChildren(s);
+    });
+  });
+})();
+</script>

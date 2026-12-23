@@ -4,7 +4,7 @@
    一条规则贯穿全站：
      外壳（导航、页名、日期、字数、标签）用无衬线，字距拉开，像档案卡上的
      索引条目；正文（文章、摘要、标题）用衬线，像纸上印出来的文章。
-   圆角只有两种：内容块 2px（近乎直角的纸边），可点的交互件 999px（胶囊）。
+   圆角只有两种：内容块 2px（近乎直角的纸边），标签 999px（胶囊）。
    时间线 / 标签 / 搜索 三页各自有整屏的版式，这里只统一它们的颜色与字体。
    =================================================================== */
 
@@ -30,7 +30,7 @@
     /* 导航与正文同宽：站名和文章标题落在同一条左边线上 */
     --nav-width: 700px;
 
-    /* 形状：内容块近乎直角，交互件走胶囊（.button / .post-tags a / .pagination a） */
+    /* 形状：内容块近乎直角，标签走胶囊（.post-tags a） */
     --radius: 2px;
 
     /* 纸张：不用纯白纯黑，留一点点暖，但不进米色 */
@@ -139,8 +139,8 @@ body::after {
 }
 
 #menu a {
-    font-size: 0.85rem;
-    letter-spacing: 0.16em;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
     color: var(--secondary);
     transition: color 0.2s ease;
 }
@@ -161,8 +161,8 @@ body::after {
 
 /* 面包屑：主题末尾总会多画一个箭头，收掉 */
 .breadcrumbs {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
     color: var(--secondary);
 }
 
@@ -199,8 +199,8 @@ body::after {
     margin-top: 1.1rem;
     padding-bottom: 1.3rem;
     border-bottom: 1px solid var(--border);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
 }
 
@@ -210,6 +210,16 @@ body::after {
     line-height: 2.05;
     letter-spacing: 0.015em;
     margin: 2.4rem 0 0;
+    /* 右边也收齐；标点不顶到下一行行首 */
+    text-align: justify;
+    line-break: strict;
+    text-wrap: pretty;
+}
+
+/* 宋体没有真正的斜体，机器压斜的汉字难看，强调改用楷体 */
+.post-content em {
+    font-family: Georgia, "Kaiti SC", STKaiti, KaiTi, var(--font-serif);
+    font-style: normal;
 }
 
 .post-content p {
@@ -217,7 +227,7 @@ body::after {
 }
 
 .post-content p:not(:last-child) {
-    margin-bottom: 1.1em;
+    margin-bottom: 0.85em;
 }
 
 /* 引用、列表、图注里不再首行缩进 */
@@ -309,14 +319,14 @@ iframe {
     border-radius: var(--radius) !important;
 }
 
-/* 目录：去掉底色，只留上下两条细线 */
+/* 目录：去掉底色，紧接在元信息下面 */
 details.toc {
     background: transparent;
     border: 0;
-    border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     border-radius: 0;
-    margin-top: var(--content-gap);
+    /* 上沿借元信息那条线，不画两道 */
+    margin-top: calc(-1 * var(--content-gap));
 }
 
 [data-theme="dark"] details.toc {
@@ -326,8 +336,8 @@ details.toc {
 details.toc summary {
     padding: 0.7rem 0;
     border-radius: 0;
-    font-size: 0.76rem;
-    letter-spacing: 0.16em;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
     color: var(--secondary);
 }
 
@@ -354,22 +364,20 @@ details.toc .inner {
 }
 
 .post-tags a,
-.terms-tags a,
-.pagination a {
+.terms-tags a {
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--secondary);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    line-height: 30px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    line-height: 32px;
     padding: 0 1.1rem;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .post-tags a:hover,
-.terms-tags a:hover,
-.pagination a:hover {
+.terms-tags a:hover {
     background: transparent;
     border-color: var(--primary);
     color: var(--primary);
@@ -399,39 +407,66 @@ details.toc .inner {
 }
 
 .paginav .title {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--secondary);
     text-transform: none;
 }
 
 .paginav span:not(.title) {
     font-family: var(--font-serif);
-    font-size: 0.98rem;
+    font-size: 1.05rem;
     line-height: 1.7;
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s ease;
 }
 
-.share-buttons {
-    background: transparent;
-    border: 0;
+.paginav a:hover span:not(.title) {
+    text-decoration-color: var(--secondary);
+}
+
+.copy-link {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
     border-top: 1px solid var(--border);
-    border-radius: 0;
-    padding: 1.2rem 0 0;
-    gap: 1.1rem;
+    padding: 0.7rem 0 3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--secondary);
 }
 
-.share-buttons a svg {
-    height: 22px;
-    width: 22px;
-    opacity: 0.3;
-    transition: opacity 0.2s ease;
+.copy-link button {
+    padding: 0.6rem 0;
+    color: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
-.share-buttons a:hover svg {
-    opacity: 1;
+.copy-link button:hover {
+    color: var(--primary);
+}
+
+.copy-link span {
+    overflow-wrap: anywhere;
+}
+
+/* 回到顶部：细圈，不再是一块实心灰 */
+.top-link {
+    background: var(--theme);
+    border: 1px solid var(--border);
+}
+
+.top-link:hover {
+    border-color: var(--primary);
 }
 
 /* ===================================================
-   5. 列表页：细线索引，不再是卡片
+   5. 总目录（/posts/ 与各标签页，layouts/list.html）
    =================================================== */
 
 .list {
@@ -491,67 +526,119 @@ details.toc .inner {
     margin-top: 20vh;
 }
 
-.post-entry {
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
+.index-count {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--secondary);
+}
+
+/* 年份挂在左栏，跟着这一年的条目走到底 */
+.index-year {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    border-top: 1px solid var(--border);
+    padding: 1.1rem 0 2.2rem;
+}
+
+.page-header + .index-year {
+    border-top: 0;
+}
+
+.index-year h2 {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    padding-top: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.7rem;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.index-list {
+    list-style: none;
     margin: 0;
-    padding: 1.8rem 0;
-    transition: none;
+    padding: 0;
 }
 
-.post-entry:hover,
-.post-entry:focus-within {
-    transform: none;
-    border-color: var(--border);
+.index-row {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    align-items: baseline;
+    column-gap: 0.4rem;
+    padding: 0.75rem 0;
 }
 
-.post-entry:active {
-    transform: none;
-}
-
-.entry-header h2 {
-    font-family: var(--font-serif);
-    font-size: 1.35rem;
-    font-weight: 600;
-    line-height: 1.55;
+.index-row time,
+.index-words {
+    font-size: 0.8rem;
     letter-spacing: 0.04em;
-    transition: text-decoration-color 0.2s ease;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-}
-
-.post-entry:hover .entry-header h2,
-.post-entry:focus-within .entry-header h2 {
-    text-decoration-color: var(--tertiary);
-}
-
-.entry-content {
-    font-family: var(--font-serif);
-    font-size: 0.92rem;
-    line-height: 1.9;
-    margin: 0.5rem 0 0.8rem;
-}
-
-.entry-footer {
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
+    color: var(--secondary);
     font-variant-numeric: tabular-nums;
 }
 
-.entry-cover img {
-    border: 1px solid var(--border);
+.index-title {
+    text-wrap: balance;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: var(--primary);
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s ease;
 }
 
-.page-footer {
-    margin-top: 2.2rem;
+.index-row:hover .index-title,
+.index-row:focus-visible .index-title {
+    text-decoration-color: var(--secondary);
 }
 
-.pagination a {
-    line-height: 34px;
+.index-summary {
+    grid-column: 2;
+    margin-top: 0.15rem;
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--secondary);
+}
+
+/* 404 */
+.lost {
+    padding: 22vh 0 6rem;
+    font-family: var(--font-serif);
+}
+
+.lost h1 {
+    font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.3rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.45;
+}
+
+.lost p {
+    margin: 0.8rem 0 0;
+    color: var(--secondary);
+}
+
+.lost .lost-links {
+    display: flex;
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.lost-links a {
+    color: var(--primary);
+    text-decoration: underline 1px var(--tertiary);
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.lost-links a:hover {
+    text-decoration-color: var(--primary);
 }
 
 /* ===================================================
@@ -720,15 +807,10 @@ details.toc .inner {
     animation: intro-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
-.main .post-entry {
-    animation: intro-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: 0.16s;
+.main .index-year,
+.lost {
+    animation: intro-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
-
-.main .post-entry:nth-of-type(2) { animation-delay: 0.24s; }
-.main .post-entry:nth-of-type(3) { animation-delay: 0.32s; }
-.main .post-entry:nth-of-type(4) { animation-delay: 0.4s; }
-.main .post-entry:nth-of-type(5) { animation-delay: 0.48s; }
 
 /* 文章页：标题先现，正文随后 */
 .post-single .post-header {
@@ -747,7 +829,8 @@ details.toc .inner {
     .profile .profile_inner > *,
     .main .page-header,
     .main .first-entry,
-    .main .post-entry,
+    .main .index-year,
+    .lost,
     .post-single .post-header,
     .post-single .post-content,
     .post-single .post-footer {
@@ -853,8 +936,8 @@ details.toc .inner {
     }
 
     #menu a {
-        font-size: 0.8rem;
-        letter-spacing: 0.12em;
+        font-size: 0.88rem;
+        letter-spacing: 0.08em;
     }
 
     .post-content {
@@ -872,8 +955,18 @@ details.toc .inner {
         text-indent: 0.3em;
     }
 
-    .entry-header h2 {
-        font-size: 1.2rem;
+    /* 窄屏年份回到条目上方，把横向空间让给标题 */
+    .index-year {
+        display: block;
+    }
+
+    .index-year h2 {
+        position: static;
+        padding: 0.3rem 0 0.4rem;
+    }
+
+    .index-row {
+        grid-template-columns: 3.4rem 1fr auto;
     }
 
     .paginav {
@@ -911,77 +1004,68 @@ details.toc .inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
-    align-items: start;
-    margin-top: 2.4rem;
+    align-items: end;
+    margin-top: 3.4rem;
 }
 
 .subscribe-note p {
     font-family: var(--font-serif);
     color: var(--content);
     font-size: 1.02rem;
-    line-height: 2.2;
-    letter-spacing: 0.04em;
+    line-height: 2.1;
     margin: 0;
 }
 
-.subscribe-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.8rem 1.6rem 1.6rem;
-    box-shadow: 0 1px 0 var(--border), 0 12px 32px -24px rgba(0, 0, 0, 0.25);
-}
-
 .subscribe-card label {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.24em;
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
     color: var(--secondary);
 }
 
-.subscribe-card input {
+/* 邮箱和「订阅」写在同一条墨线上，和搜索页的输入行一个样子 */
+.subscribe-line {
+    display: flex;
+    align-items: baseline;
+    border-bottom: 1px solid var(--primary);
+    transition: box-shadow 0.2s ease;
+}
+
+.subscribe-line:focus-within {
+    box-shadow: 0 1px 0 var(--primary);
+}
+
+.subscribe-line input {
+    flex: 1;
+    min-width: 0;
     font-family: var(--font-serif);
-    font-size: 1rem;
+    /* 不小于 16px，否则 iPhone 点进来会自动放大整页 */
+    font-size: 16px;
     color: var(--primary);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--primary);
     border-radius: 0;
-    padding: 0.6rem 0 0.5rem;
-    margin: 0.4rem 0 1.8rem;
+    padding: 0.6rem 0;
     outline: none;
 }
 
-.subscribe-card input:focus {
-    border-bottom-width: 2px;
-    padding-bottom: calc(0.5rem - 1px);
-}
-
-.subscribe-card input::placeholder {
+.subscribe-line input::placeholder {
     color: var(--secondary);
-    opacity: 0.6;
+    opacity: 0.75;
 }
 
-.subscribe-card button {
-    align-self: flex-start;
-    background: transparent;
-    border: 1px solid var(--primary);
+.subscribe-line button {
+    flex: none;
+    padding: 0.6rem 0 0.6rem 1rem;
     color: var(--primary);
-    border-radius: 999px;
-    padding: 0.55rem 1.9rem;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    letter-spacing: 0.24em;
-    text-indent: 0.24em;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
     cursor: pointer;
-    transition: background 0.25s ease, color 0.25s ease;
+    transition: opacity 0.2s ease;
 }
 
-.subscribe-card button:hover {
-    background: var(--primary);
-    color: var(--theme);
+.subscribe-line button:hover {
+    opacity: 0.6;
 }
 
 @media (max-width: 640px) {
@@ -991,16 +1075,64 @@ details.toc .inner {
     }
 }
 
-/* 首页：订阅表单接在副标题下面，代替原来的按钮 */
+/* 首页：订阅表单接在副标题下面，直接压在小青蛙上。
+   这里沿用竖排：标签、输入行、描边胶囊按钮，和订阅页的单行不同 */
 .profile-subscribe {
     width: 100%;
     max-width: 22rem;
     text-align: left;
 }
 
-/* 首页上做成透明：不要底色、边框和阴影，直接压在小青蛙上 */
 .profile-subscribe .subscribe-card {
-    background: transparent;
-    border: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.8rem 1.6rem 1.6rem;
+}
+
+.profile-subscribe .subscribe-card label {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+}
+
+.profile-subscribe .subscribe-line {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 0;
+}
+
+.profile-subscribe .subscribe-line:focus-within {
     box-shadow: none;
+}
+
+.profile-subscribe .subscribe-line input {
+    flex: none;
+    border-bottom: 1px solid var(--primary);
+    padding: 0.6rem 0 0.5rem;
+    margin: 0.4rem 0 1.8rem;
+}
+
+.profile-subscribe .subscribe-line input:focus {
+    border-bottom-width: 2px;
+    padding-bottom: calc(0.5rem - 1px);
+}
+
+.profile-subscribe .subscribe-line input::placeholder {
+    opacity: 0.6;
+}
+
+.profile-subscribe .subscribe-line button {
+    align-self: flex-start;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    padding: 0.55rem 1.9rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.profile-subscribe .subscribe-line button:hover {
+    background: var(--primary);
+    color: var(--theme);
+    opacity: 1;
 }
